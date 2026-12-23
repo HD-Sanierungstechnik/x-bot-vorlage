@@ -9,10 +9,10 @@ Menüs bei X und GitHub können etwas anders heißen als hier, weil beide sie ö
 ## Einrichten
 
 ### 1. Eigene Kopie anlegen
-1. Melde dich bei GitHub an und öffne diese Seite.
-2. Klicke oben rechts auf **Use this template** und dann auf **Create a new repository**.
+1. Melde dich bei GitHub an, nimm die Einladung aus der E-Mail von GitHub an und öffne diese Seite.
+2. Klicke über der Dateiliste auf **Use this template** und dann auf **Create a new repository**.
 3. Gib einen Namen ein, zum Beispiel `mein-x-bot`.
-4. Wähle unbedingt **Private** und klicke auf **Create repository**.
+4. Wähle unbedingt **Private** und klicke auf **Create repository from template**.
 
 Ab hier arbeitest du nur noch in deiner eigenen Kopie.
 
