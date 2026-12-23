@@ -1,0 +1,10 @@
+{
+  "zeitzone": "Europe/Berlin",
+  "monatslimit_usd": 5,
+  "max_posts_per_run": 2,
+  "max_late_hours": 3,
+  "keyword": "",
+  "dm_text": "",
+  "closed_dm_reply": "",
+  "max_dms_per_day": 50
+}

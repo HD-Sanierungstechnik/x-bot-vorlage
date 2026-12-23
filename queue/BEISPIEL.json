@@ -1,0 +1,11 @@
+[
+  {
+    "at": "2027-01-15 09:15",
+    "text": "Das ist ein einfacher Post.\n\nMit einer Leerzeile dazwischen."
+  },
+  {
+    "at": "2027-01-15 18:30",
+    "text": "Das ist ein Post mit Bild.",
+    "image": "images/mein-bild.jpg"
+  }
+]

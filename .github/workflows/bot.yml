@@ -1,0 +1,40 @@
+name: X-Bot
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # etwa alle 30 Minuten, GitHub verspätet sich manchmal
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # Automatisch nur, wenn der Hauptschalter BOT_ENABLED auf "true" steht.
+    # Von Hand gestartet ohne Hauptschalter: Probelauf, es wird nichts gesendet.
+    if: github.event_name == 'workflow_dispatch' || vars.BOT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install tweepy==4.14.0
+      - name: Bot ausführen
+        env:
+          BOT_ENABLED: ${{ vars.BOT_ENABLED }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_TOKEN_KEY: ${{ secrets.X_TOKEN_KEY }}
+        run: python bot.py
+      - name: Zustand speichern
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/state.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Bot-Zustand aktualisiert [skip ci]" && git pull --rebase && git push)
